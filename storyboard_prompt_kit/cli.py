@@ -20,6 +20,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--aspect", default="9:16")
     parser.add_argument("--character", default="", help="Character lock repeated in every shot")
     parser.add_argument("--scene", default="", help="Scene lock repeated in every shot")
+    parser.add_argument(
+        "--action",
+        action="append",
+        dest="actions",
+        metavar="TEXT",
+        help="Action for one shot; repeat once per shot, in order",
+    )
     parser.add_argument("--language", choices=["en", "zh"], default="en")
     parser.add_argument("--format", choices=["markdown", "json"], default="markdown")
     parser.add_argument("--output", default="", help="Write to this file instead of stdout")
@@ -35,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
             character_lock=args.character,
             scene_lock=args.scene,
             language=args.language,
+            actions=args.actions,
         )
     except ValueError as exc:
         parser.error(str(exc))

@@ -24,13 +24,19 @@ python3 -m storyboard_prompt_kit \
   "An office clerk stares at a blank weekly report, then lets AI draft it" \
   --seconds 30 \
   --character "man in his 30s, short black hair, light-gray sweater" \
-  --scene "small office desk at night, one warm desk lamp"
+  --scene "small office desk at night, one warm desk lamp" \
+  --action "He stares at a blank weekly report, cursor blinking, clock ticking" \
+  --action "He types one rough sentence of what he did this week and hits enter" \
+  --action "A clean structured draft appears; he reads it, nods, and sends it"
 ```
 
 You get three 10-second shots (Hook → Turn → Payoff), each with a full
-prompt, a negative prompt, and a continuity check. Add `--format json`
-to feed the shots into your own pipeline, `--language zh` for Chinese
-headings, or `--output board.md` to save the board.
+prompt, a negative prompt, and a continuity check. `--action` is optional
+and repeatable — one per shot, in order — so each prompt describes only
+what happens in that clip instead of repeating the whole idea. Add
+`--format json` to feed the shots into your own pipeline,
+`--language zh` for Chinese headings, or `--output board.md` to save
+the board. See `examples/weekly-report-board.md` for the output above.
 
 ## The workflow this supports
 

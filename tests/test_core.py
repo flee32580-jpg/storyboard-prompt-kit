@@ -35,6 +35,27 @@ class BuildStoryboardTests(unittest.TestCase):
             self.assertIn("cold green morning light", shot.prompt)
             self.assertIn("9:16", shot.prompt)
 
+    def test_per_shot_actions_replace_the_whole_idea(self):
+        board = build_storyboard(
+            "A clerk lets AI draft his weekly report",
+            total_seconds=30,
+            actions=[
+                "He stares at a blank report, cursor blinking",
+                "He types one rough sentence and hits enter",
+                "A clean draft appears; he leans back, relieved",
+            ],
+        )
+        self.assertIn("cursor blinking", board.shots[0].prompt)
+        self.assertIn("hits enter", board.shots[1].prompt)
+        self.assertNotIn("cursor blinking", board.shots[1].prompt)
+        self.assertEqual(board.shots[2].action, "A clean draft appears; he leans back, relieved")
+
+    def test_actions_must_match_shot_count(self):
+        with self.assertRaises(ValueError):
+            build_storyboard("Anything", total_seconds=30, actions=["only one"])
+        with self.assertRaises(ValueError):
+            build_storyboard("Anything", total_seconds=20, actions=["fine", "  "])
+
     def test_json_and_markdown_exports(self):
         board = build_storyboard("一句话想法", total_seconds=10, language="zh")
         data = json.loads(board.to_json())

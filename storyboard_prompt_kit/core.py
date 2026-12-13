@@ -52,6 +52,7 @@ class Shot:
     beat: str
     direction: str
     camera: str
+    action: str
     prompt: str
     negative_prompt: str = _NEGATIVE
     continuity: list[str] = field(default_factory=list)
@@ -130,12 +131,17 @@ def build_storyboard(
     character_lock: str = "",
     scene_lock: str = "",
     language: str = "en",
+    actions: list[str] | None = None,
 ) -> Storyboard:
     """Split ``idea`` into shots of at most ``shot_seconds`` each.
 
     ``shot_seconds`` is capped at 10 because that is the clip length most
     current video models generate reliably in one pass; longer ideas are
     split into a chain of shots instead of one fragile long prompt.
+
+    ``actions`` optionally gives each shot its own action (one per shot),
+    so a prompt describes only what happens in that clip instead of
+    repeating the whole idea in every shot.
     """
     idea = idea.strip()
     if not idea:
@@ -148,6 +154,15 @@ def build_storyboard(
         raise ValueError("language must be 'en' or 'zh'")
 
     count = math.ceil(total_seconds / shot_seconds)
+    if actions is not None:
+        actions = [a.strip() for a in actions]
+        if len(actions) != count:
+            raise ValueError(
+                f"actions must give one action per shot: {count} shots, "
+                f"{len(actions)} actions"
+            )
+        if any(not a for a in actions):
+            raise ValueError("actions must not contain empty entries")
     shots: list[Shot] = []
     remaining = float(total_seconds)
     for i in range(count):
@@ -155,8 +170,9 @@ def build_storyboard(
         remaining -= duration
         beat, direction = _beat_for(i, count, language)
         camera = _CAMERAS[i % len(_CAMERAS)]
+        action = actions[i] if actions is not None else idea
         parts = [
-            f"Subject and action: {idea}",
+            f"Subject and action: {action}",
             f"Beat: {beat.lower()} — {direction.rstrip(chr(46))}",
             f"Camera: {camera}",
             f"Style: {style}, natural light, realistic texture",
@@ -179,6 +195,7 @@ def build_storyboard(
                 beat=beat,
                 direction=direction,
                 camera=camera,
+                action=action,
                 prompt=". ".join(parts) + ".",
                 continuity=continuity if i else continuity[:1],
             )

@@ -11,7 +11,7 @@
 
 **Direction:** Open on the strongest visual moment. No slow establishing shot.
 
-**Prompt:** Subject and action: An office clerk stares at a blank weekly report, then lets AI draft it. Beat: hook — Open on the strongest visual moment. No slow establishing shot. Camera: medium close-up, eye-level, slow push-in. Style: realistic live-action, natural light, realistic texture. Format: 9:16, 10 seconds, one continuous shot. Character lock (identical in every shot): man in his 30s, short black hair, light-gray sweater. Scene lock (identical in every shot): small office desk at night, one warm desk lamp.
+**Prompt:** Subject and action: He stares at a blank weekly report, cursor blinking, clock ticking. Beat: hook — Open on the strongest visual moment. No slow establishing shot. Camera: medium close-up, eye-level, slow push-in. Style: realistic live-action, natural light, realistic texture. Format: 9:16, 10 seconds, one continuous shot. Character lock (identical in every shot): man in his 30s, short black hair, light-gray sweater. Scene lock (identical in every shot): small office desk at night, one warm desk lamp.
 
 **Negative:** no text, no subtitles, no watermark, no extra fingers, no face change, no wardrobe change, no jump cut inside the shot
 
@@ -22,7 +22,7 @@
 
 **Direction:** Something changes: a discovery, a decision, or a complication.
 
-**Prompt:** Subject and action: An office clerk stares at a blank weekly report, then lets AI draft it. Beat: turn — Something changes: a discovery, a decision, or a complication. Camera: wide shot that settles into a medium shot. Style: realistic live-action, natural light, realistic texture. Format: 9:16, 10 seconds, one continuous shot. Character lock (identical in every shot): man in his 30s, short black hair, light-gray sweater. Scene lock (identical in every shot): small office desk at night, one warm desk lamp.
+**Prompt:** Subject and action: He types one rough sentence of what he did this week and hits enter. Beat: turn — Something changes: a discovery, a decision, or a complication. Camera: wide shot that settles into a medium shot. Style: realistic live-action, natural light, realistic texture. Format: 9:16, 10 seconds, one continuous shot. Character lock (identical in every shot): man in his 30s, short black hair, light-gray sweater. Scene lock (identical in every shot): small office desk at night, one warm desk lamp.
 
 **Negative:** no text, no subtitles, no watermark, no extra fingers, no face change, no wardrobe change, no jump cut inside the shot
 
@@ -34,7 +34,7 @@
 
 **Direction:** Land the result and hold the final frame a beat longer.
 
-**Prompt:** Subject and action: An office clerk stares at a blank weekly report, then lets AI draft it. Beat: payoff — Land the result and hold the final frame a beat longer. Camera: over-the-shoulder shot following the action. Style: realistic live-action, natural light, realistic texture. Format: 9:16, 10 seconds, one continuous shot. Character lock (identical in every shot): man in his 30s, short black hair, light-gray sweater. Scene lock (identical in every shot): small office desk at night, one warm desk lamp.
+**Prompt:** Subject and action: A clean structured draft appears; he reads it, nods, and sends it. Beat: payoff — Land the result and hold the final frame a beat longer. Camera: over-the-shoulder shot following the action. Style: realistic live-action, natural light, realistic texture. Format: 9:16, 10 seconds, one continuous shot. Character lock (identical in every shot): man in his 30s, short black hair, light-gray sweater. Scene lock (identical in every shot): small office desk at night, one warm desk lamp.
 
 **Negative:** no text, no subtitles, no watermark, no extra fingers, no face change, no wardrobe change, no jump cut inside the shot
 
