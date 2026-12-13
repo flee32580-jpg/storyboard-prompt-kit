@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storyboard-prompt-kit"
+version = "0.1.0"
+description = "Turn one idea into 10-second storyboard shots and copy-ready video prompts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Felix" }]
+keywords = ["ai-video", "storyboard", "prompt", "grok", "short-video", "comic-drama"]
+
+[project.scripts]
+storyboard-prompt-kit = "storyboard_prompt_kit.cli:main"
+
+[tool.setuptools]
+packages = ["storyboard_prompt_kit"]
