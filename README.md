@@ -36,7 +36,10 @@ and repeatable — one per shot, in order — so each prompt describes only
 what happens in that clip instead of repeating the whole idea. Add
 `--format json` to feed the shots into your own pipeline,
 `--language zh` for Chinese headings, or `--output board.md` to save
-the board. See `examples/weekly-report-board.md` for the output above.
+the board. See `examples/weekly-report-board.md` for the output above, and
+`examples/comic-drama-board.md` for a 60-second, six-shot comic-drama
+（漫剧） board — a night-market watch repairman whose repaired watch starts
+ticking backwards — with a distinct action written for every shot.
 
 ## The workflow this supports
 
