@@ -8,8 +8,11 @@ Most video models generate about 10 reliable seconds at a time. A whole
 story pasted into one prompt falls apart: faces drift, wardrobes change,
 props jump between hands. This kit does the boring, decisive work first —
 split the idea into shots, give each shot one beat and one camera move,
-and repeat the character/scene locks in every single prompt so the clips
-still look like one film when you cut them together.
+and repeat the character/scene locks in every single prompt. Tested
+honestly on 2026-12-14: text locks alone do **not** stop face drift —
+the same repairman aged, grew a beard, and his pocket watch became a
+wristwatch between shot 1 and shot 4. Locks reduce drift; a character
+reference image (roadmap below) is what actually holds a face.
 
 No API key, no dependencies, no fake "AI" — v0.1 is honest templates plus
 the continuity checklist I use on my own videos.
@@ -65,8 +68,8 @@ the shape this workflow needs.
 
 ## Roadmap
 
+- [ ] Grok Imagine: generate a character reference frame per shot (first priority after the 2026-12-14 test showed text locks alone cannot hold a face)
 - [ ] Grok API: expand a one-line idea into per-shot action and dialogue
-- [ ] Grok Imagine: generate a character reference frame per shot
 - [ ] Grok video: generate each shot and chain last-frame → first-frame
 - [ ] Continuity report: face / wardrobe / prop drift scored per cut
 - [ ] Export presets for 9:16 short-video platforms
@@ -82,7 +85,9 @@ Python 3.10+, standard library only.
 ## 中文说明
 
 一句话想法 → 拆成每段不超过 10 秒的分镜 → 每段生成可直接复制的视频
-提示词，人物和场景锁定会在每段里原样重复，避免换脸、换装、道具乱跳。
+提示词，人物和场景锁定会在每段里原样重复，减少换脸、换装、道具乱跳；但
+2026-12-14 实测证明纯文字锁定挡不住换脸，真正的解法是角色参考图，
+已列入 roadmap 第一项。
 适合做 AI 漫剧和短视频的人。`--language zh` 输出中文分镜表。
 
 ## License
