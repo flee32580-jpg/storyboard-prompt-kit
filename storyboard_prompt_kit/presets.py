@@ -222,8 +222,10 @@ GENRES: dict[str, dict] = {
 }
 
 # ---------------------------------------------------------------------------
-# Tool presets: generic guidance only, NOT individually tested per vendor,
-# and no invented proprietary syntax.
+# Tool presets: generic guidance, no invented proprietary syntax. The
+# Grok image workflow was tested once on 2026-12-19 (see
+# examples/grok-imagine-workflow.md); Grok video and the other vendors'
+# guidance were not individually tested, so "tested" stays False.
 # ---------------------------------------------------------------------------
 
 TOOL_PRESETS: dict[str, dict] = {
@@ -241,7 +243,7 @@ TOOL_PRESETS: dict[str, dict] = {
         "name": "Grok (Imagine / video)",
         "tested": False,
         "guidance": [
-            "Generic guidance, not individually tested: start from the character reference image so the face is anchored before motion is added.",
+            "Tested once on Grok's free tier (2026-12-19, image workflow): start from the character reference image so the face is anchored before motion is added. Grok video guidance below is not individually tested.",
             "Keep one action per clip; describe the end state so the last frame can seed the next shot.",
             "If a shot drifts, regenerate that shot from the reference image instead of continuing the chain.",
         ],

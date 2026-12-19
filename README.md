@@ -21,14 +21,17 @@ in `examples/`:
 |---|---|---|
 | Shots 1 vs 4 | Text locks only, independent generations | **Failed**: face aged, beard appeared, apron dark green → brownish, pocket watch → wristwatch, gibberish signage |
 | Shot 4 retest | Shot 1 frame attached as character reference | **Held**: same face/age, no beard, dark-green apron, pocket watch. Residue: purplish light, gibberish signage |
+| Grok free tier, 2026-12-19 | Character reference generated in Grok, then attached for shot 2 | **Held in one test**: same face/age/hair, apron, shirt and brass pocket watch. Residue: gaze direction flipped, fan-shaped blur behind the watch |
 
 Text locks alone do **not** stop face drift — locks reduce drift; a
-character reference image is what held the face in testing. One
-successful retest is evidence, not a guarantee for every tool or
+character reference image is what held the face in testing. These
+small-sample results are evidence, not a guarantee for every tool or
 genre. Backwards-ticking motion and audio were not verified (frame
-checks cannot prove motion), and the Grok/Kling/Runway presets are
-generic guidance, not individually tested. Full workflow:
-[docs/workflow.md](docs/workflow.md).
+checks cannot prove motion). The Grok image workflow above was tested
+once; Grok video and the Kling/Runway presets remain generic guidance,
+not individually tested. Full workflow:
+[docs/workflow.md](docs/workflow.md); Grok write-up:
+[examples/grok-imagine-workflow.md](examples/grok-imagine-workflow.md).
 
 No API key, no dependencies, no fake "AI" — honest templates plus the
 continuity workflow, QA scoring and failure-recovery playbook.
@@ -67,8 +70,9 @@ Useful flags:
   every shot's instruction tells you to attach them
 - `--genre comeback|suspense|healing|workplace|period|scifi` — at 6 shots,
   supplies an editable action skeleton + style; `--list-genres` shows hooks
-- `--tool generic|grok|kling|runway` — generic guidance only, honestly
-  labelled not individually tested; no invented vendor syntax
+- `--tool generic|grok|kling|runway` — generic guidance, no invented
+  vendor syntax; the Grok image workflow was tested once (above), Grok
+  video and Kling/Runway guidance were not individually tested
 - `--language zh` — Chinese headings, directions, warnings and workflow
 - `--format json` — schema v2, for your own pipeline
 - `--strict` — exit non-zero when validation warnings are present
@@ -76,7 +80,10 @@ Useful flags:
 
 Examples: `examples/comic-drama-board.md` (60s, 6 shots, the tested
 repairman), `examples/weekly-report-board.md` (30s workplace),
-`examples/reference-workflow.md` (how the test was run).
+`examples/reference-workflow.md` (how the test was run),
+`examples/grok-imagine-workflow.md` (2026-12-19: the reference-locked
+workflow run on Grok's free tier — face, wardrobe and prop held across
+a scene change in one test; gaze direction flipped, see the write-up).
 
 ## The workflow this supports
 
@@ -134,9 +141,10 @@ Python 3.10+, standard library only. See [CHANGELOG.md](CHANGELOG.md),
 说明、逐镜 QA 打分清单和校验警告。
 
 诚实说明：2026-12-14 实测证明纯文字锁定挡不住换脸（变老、长胡须、
-围裙变色、怀表变腕表）；带角色参考图复测 1 次锁住了同脸。1 次
-成功不等于所有工具、所有题材都锁得住，逐镜抽帧核对、漂移带图
-重抽是必备流程。`--language zh` 输出中文分镜包，
+围裙变色、怀表变腕表）；带角色参考图复测 1 次锁住了同脸。
+2026-12-19 又在 Grok 免费版跑了 1 次定妆图带图生成，脸、服装和
+怀表保持一致，但视线方向反了。小样本成功不等于所有工具、所有
+题材都锁得住，逐镜抽帧核对、漂移带图重抽是必备流程。`--language zh` 输出中文分镜包，
 `--list-genres --language zh` 看题材模板与开场钩子，
 `--recovery --language zh` 看失败恢复手册。适合做 AI 漫剧和
 短视频的人。

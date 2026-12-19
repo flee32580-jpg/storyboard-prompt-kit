@@ -58,10 +58,12 @@ testing. Use both.
 |---|---|---|
 | 2026-12-14, shots 1 vs 4 | Text locks only, independent generations | Failed: face aged + beard appeared, apron dark green → brownish, pocket watch → wristwatch, gibberish signage |
 | 2026-12-14, shot 4 retest | Shot 1 frame attached as character reference | Held: same face/age, no beard, dark-green apron, pocket watch. Residue: purplish light, gibberish signage, older-looking hands |
+| 2026-12-19, Grok free tier | Character reference generated in Grok, attached for shot 2 | Held in one test: same face/age/hair, apron, shirt and brass pocket watch. Residue: gaze direction flipped, fan-shaped blur behind the watch. See `../examples/grok-imagine-workflow.md` |
 
-Not verified: backwards-ticking motion, audio, any other tool
-(Grok/Kling/Runway presets are generic guidance, not individually
-tested), other genres, multi-character scenes.
+Not verified: backwards-ticking motion, audio, Grok video, Kling and
+Runway (their presets are generic guidance, not individually tested),
+other genres, multi-character scenes.
 
-未验证：倒走动态、音频、其他工具（预设为通用指导，未逐一实测）、
-其他题材、多人同框。
+未验证：倒走动态、音频、Grok 视频、Kling 与 Runway（预设为通用
+指导，未逐一实测）、其他题材、多人同框。Grok 图片工作流已实测
+1 次，见 `../examples/grok-imagine-workflow.md`。

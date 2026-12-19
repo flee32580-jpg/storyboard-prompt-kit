@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.2.0 — 2026-12-14 (mature pass, local, pending push approval)
+## Unreleased — 2026-12-19
+
+- Grok free-tier workflow test documented in
+  `examples/grok-imagine-workflow.md`: character reference generated in
+  Grok and attached for shot 2; face, wardrobe and prop held in one
+  test, gaze direction flipped. README and workflow evidence tables
+  updated; Grok video and Kling/Runway guidance remain untested.
+
+## 0.2.0 — 2026-12-14
 
 Driven by the 2026-12-14 live test: text-only locks failed across
 shots; a character reference image held the face in one retest.
